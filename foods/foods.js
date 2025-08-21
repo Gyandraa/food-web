@@ -6,9 +6,9 @@ const Produks = [
     Price: 15000,
   },
   {
-    Image: "/images/ceker-nasi.png",
+    Image: "/images/ayam-penyet.png",
     id: 2,
-    Name: "Nasi Ceker Merecon",
+    Name: "Ayam Penyet + Nasi",
     Price: 15000,
   },
   {
@@ -17,11 +17,31 @@ const Produks = [
     Name: "Nasi Ceker Merecon",
     Price: 15000,
   },
+  {
+    Image: "/images/chicken-wings-nasi.png",
+    id: 4,
+    Name: "Nasi Chicken Wings",
+    Price: 15000,
+  },
+  // {
+  //   Image: "/images/eslemonade-bluesoda.jpg",
+  //   id: 5,
+  //   Name: "Es Lemonade Bluesoda",
+  //   Price: 8000,
+  // },
 ];
 
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
 const container = document.getElementById("produk-section");
+
+function showToast() {
+  const toast = document.getElementById("toast");
+  toast.classList.add("show");
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 3000); // hilang setelah 3 detik
+}
 
 function renderMenu() {
   container.innerHTML = "";
@@ -58,7 +78,7 @@ function tambahKeKeranjang(id) {
   }
 
   localStorage.setItem("cart", JSON.stringify(cart));
-  alert(`${makanan.Name} berhasil ditambahkan ke keranjang!`);
+  showToast();
 }
 
 renderMenu();

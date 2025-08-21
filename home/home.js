@@ -26,6 +26,14 @@ let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
 const menu = document.getElementById("menu-list");
 
+function showToast() {
+  const toast = document.getElementById("toast");
+  toast.classList.add("show");
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 3000); // hilang setelah 3 detik
+}
+
 function renderMenu() {
   menu.innerHTML = "";
   menuFavorit.forEach(function (item) {
@@ -60,7 +68,7 @@ function tambahKeKeranjang(id) {
   }
 
   localStorage.setItem("cart", JSON.stringify(cart));
-  alert(`${makanan.Name} berhasil ditambahkan ke keranjang!`);
+  showToast();
 }
 
 renderMenu();

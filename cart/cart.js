@@ -1,4 +1,4 @@
-// untuk halaman keranjang jka user back tda langsung ke home tpi ke halaman foods dlu
+// untuk ktika user dihalaman foods lalu klick halaman keranjang , jika pencet back tida langsung ke bagian halaman home tapi kehalaman foods dlu
 const params = new URLSearchParams(window.location.search);
 const from = params.get("from");
 
@@ -10,11 +10,13 @@ if (from === "foods") {
   backButton.href = "/home/home.html";
 }
 
+// validasi
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
 const cartContainer = document.getElementById("cart-section");
 const totalContainer = document.getElementById("total-harga");
 
+// untuk menampilkan nilai dari array of object
 function renderCart() {
   cartContainer.innerHTML = "";
 
@@ -26,9 +28,10 @@ function renderCart() {
 
   cart.forEach((item) => {
     const div = document.createElement("div");
-    div.classList.add("cart-item");
+    div.classList.add("menu-section");
 
     div.innerHTML = `
+    <div class = "menu-item">
       <img src="${item.Image}" alt="${
       item.Name
     }" style="width:80px;height:auto;" />
@@ -41,10 +44,12 @@ function renderCart() {
       <button onclick="tambahJumlah(${item.id})">+</button>
       <button onclick="kurangJumlah(${item.id})">-</button>
       <button onclick="hapusItem(${item.id})">Hapus</button>
+      </div>
     `;
     cartContainer.appendChild(div);
   });
 
+  //untuk menghitung total pesanan user
   const total = cart.reduce((sum, item) => sum + item.Price * item.jumlah, 0);
   totalContainer.innerText = total.toLocaleString("id-ID", {
     style: "currency",
@@ -52,6 +57,7 @@ function renderCart() {
   });
 }
 
+// untuk menambah jumlah makanan yang ingin dipesan user
 function tambahJumlah(id) {
   const item = cart.find((i) => i.id === id);
   if (item) {
@@ -60,6 +66,7 @@ function tambahJumlah(id) {
   }
 }
 
+// mengurangi jumlah pesanan user
 function kurangJumlah(id) {
   const item = cart.find((i) => i.id === id);
   if (item) {
@@ -71,14 +78,34 @@ function kurangJumlah(id) {
   }
 }
 
+// menghapus pesanan user apabila user ingin mengganti pesanan
 function hapusItem(id) {
   cart = cart.filter((i) => i.id !== id);
   updateCart();
 }
 
+// meng update data terbaru pada halaman foods dilocal storage
 function updateCart() {
   localStorage.setItem("cart", JSON.stringify(cart));
   renderCart();
+}
+
+function checkout() {
+  if (cart.length === 0) {
+    alert("keranjang masi kosong tida bsa melakukan checkout");
+    return;
+  }
+}
+
+function checkout() {
+  let pesan = "Halo Pa/Ibu, saya ingin pesan:%0A";
+  cart.forEach((item) => {
+    pesan += `- ${item.Name} Rp ${item.Price} (x${item.jumlah})%0A`;
+  });
+  const total = cart.reduce((acc, item) => acc + item.Price * item.jumlah, 0);
+  pesan += `%0ATotal: Rp ${total.toLocaleString()}`;
+
+  window.open(`https://wa.me/6282266661582?text=${pesan}`, "_blank");
 }
 
 renderCart();
