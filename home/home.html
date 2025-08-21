@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gyafood</title>
+    <link rel="stylesheet" href="styling.css" />
+    <!-- aos-->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  </head>
+  <body>
+    <div class="section">
+      <h2>Gyafood</h2>
+      <div>
+        <a href="/foods/foods.html">
+          <img src="/images/makanan-logo.png" alt="Menu Makanan" />
+        </a>
+        <a href="/cart/cart.html?from=home">
+          <img src="/images/keranjang.png" alt="Keranjang" />
+        </a>
+      </div>
+    </div>
+    <div class="slider-container">
+      <div class="food-slider">
+        <div class="food-item">
+          <img src="/images/ayam-katsu-nasi.png" alt="Nasi Ayam Katsu" />
+          <div class="food-text">
+            <h2>Nasi Ayam Katsu</h2>
+            <p>
+              Hidangan ayam khas Jepang dengan lapisan tepung roti renyah,
+              digoreng hingga keemasan dan disajikan dengan nasi serta saus
+              pendamping.
+            </p>
+          </div>
+        </div>
+        <div class="food-item">
+          <img src="/images/ayamgoreng-nasi.png" alt="Nasi Ayam Goreng" />
+
+          <div class="food-text">
+            <h2>Nasi Ayam Goreng</h2>
+            <p>
+              Ayam yang digoreng dengan bumbu rempah khas, menghasilkan tekstur
+              renyah di luar dan tetap lembut di dalam.
+            </p>
+          </div>
+        </div>
+        <div class="food-item">
+          <img src="/images/ayam-penyet.png" alt="Ayam-Penyet" />
+          <div class="food-text">
+            <h2>Ayam Penyet</h2>
+            <p>
+              Ayam goreng yang diulek atau "dipenyet" bersama sambal pedas khas
+              Indonesia, biasanya ditemani dengan lalapan segar.
+            </p>
+          </div>
+        </div>
+        <div class="food-item">
+          <img src="/images/ceker-nasi.png" alt="Nasi Ceker Merecon" />
+          <div class="food-text">
+            <h2>Nasi Ceker Merecon</h2>
+            <p>
+              Olahan ceker ayam dengan bumbu cabai super pedas, gurih, dan kaya
+              rempah, cocok untuk pecinta rasa ekstrem.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="favorit">
+      <section id="menu-favorit" data-aos="fade-up" data-aos-duration="1500">
+        <h2>🍴 Menu Favorit</h2>
+        <div id="menu-list"></div>
+      </section>
+    </div>
+    <section class="about">
+      <div class="about__inner" data-aos="fade-up" data-aos-duration="1000">
+        <div class="about__text">
+          <h2>About Us</h2>
+          <p class="about__lead">
+            Di <strong>Gyafood</strong>, kami menghadirkan hidangan lezat dari
+            bahan segar dengan cita rasa khas—mulai dari Ayam Katsu renyah, Ayam
+            Goreng gurih, Ayam Penyet pedas nikmat, Ceker Mercon yang menggugah
+            selera, Dan Banyak menu menarik lainnya.
+          </p>
+
+          <ul class="about__values">
+            <li>
+              <span class="about__icon">🍳</span>
+              Bahan Segar & Berkualitas
+            </li>
+            <li>
+              <span class="about__icon">⚡</span>
+              Pelayanan Cepat & Ramah
+            </li>
+            <li>
+              <span class="about__icon">💸</span>
+              Harga Bersahabat
+            </li>
+            <li>
+              <span class="about__icon">🍗</span>
+              Rasa Autentik
+            </li>
+          </ul>
+
+          <div class="about__cta">
+            <a href="/foods/foods.html" class="btn">Lihat Menu</a>
+            <a href="https://wa.me/6282266661582" class="btn btn--ghost"
+              >Pesan via WhatsApp</a
+            >
+          </div>
+        </div>
+
+        <div class="about__media">
+          <img
+            src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1200&auto=format&fit=crop"
+            alt="Hidangan ayam goreng renyah di atas piring"
+          />
+        </div>
+      </div>
+    </section>
+    <script src="home.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+      AOS.init();
+    </script>
+  </body>
+</html>
